@@ -1,0 +1,306 @@
+Enter file contents here 
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dugtui | Love Letters</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;background:#fff8f7;color:#392735;
+ font-family:'Nunito',sans-serif;
+}
+header{
+ padding:20px;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #f5e5eb;
+}
+.logo{font:700 27px 'Playfair Display',serif}
+.logo span{color:#f17ca5}
+.tag{font-size:11px;color:#ae8d9c}
+main{max-width:650px;margin:auto;padding:20px}
+.hero{text-align:center;padding:35px 5px}
+.heart{font-size:48px}
+h1{font:700 36px 'Playfair Display',serif;margin:12px 0}
+.hero p{color:#a08795;line-height:1.7}
+.section-title{font-weight:800;margin:25px 0 12px}
+.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.template{
+ background:white;border:2px solid transparent;
+ border-radius:15px;padding:15px 5px;text-align:center;
+ cursor:pointer;font:600 12px 'Nunito';
+}
+.template.active{border-color:#f17ca5;background:#fff0f5}
+.template div{font-size:27px;margin-bottom:7px}
+.editor{
+ background:white;border-radius:20px;padding:19px;
+ box-shadow:0 8px 30px #5930440c;
+}
+label{display:block;font-size:13px;font-weight:800;margin:14px 0 7px}
+input,textarea{
+ width:100%;padding:13px;border:1px solid #eddee5;
+ border-radius:12px;font:inherit;background:#fffdfd;
+ outline:none;
+}
+textarea{height:145px;resize:vertical}
+input:focus,textarea:focus{border-color:#f17ca5}
+.stickers{display:flex;gap:8px;flex-wrap:wrap}
+.stickers button{background:#fff0f5;font-size:21px;padding:9px}
+button{border:0;border-radius:12px;padding:12px;cursor:pointer;font:700 14px 'Nunito'}
+.primary{background:#f17ca5;color:white;width:100%;margin-top:17px}
+.secondary{background:#fff0f5;color:#b54c77}
+.preview{
+ margin-top:25px;padding:25px 18px;min-height:230px;
+ border-radius:18px;text-align:center;
+ background:#fff0f5;overflow-wrap:anywhere;
+}
+.preview h2{font:700 26px 'Playfair Display',serif}
+.preview p{line-height:1.8;white-space:pre-wrap}
+.preview .to{font-size:13px;color:#a36c85}
+.preview .from{font:600 18px 'Playfair Display',serif}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions button{flex:1}
+#letterScreen{
+ display:none;position:fixed;inset:0;z-index:5;
+ background:#fff8f7;overflow:auto;padding:25px 18px;
+}
+.openLetter{
+ max-width:500px;margin:45px auto;background:white;
+ padding:30px 20px;border-radius:20px;
+ text-align:center;box-shadow:0 10px 40px #59304418;
+}
+.openLetter p{line-height:2;white-space:pre-wrap}
+.close{background:#fff0f5;color:#b54c77}
+footer{text-align:center;color:#b49eaa;font-size:12px;padding:30px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">Dugtui<span>.</span> 💌</div>
+ <div class="tag">MADE WITH LOVE ♡</div>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="heart">💌</div>
+  <h1>Үг бүрт минь чи бий.</h1>
+  <p>Зүрхэндээ хадгалсан үгсээ<br>хамгийн нандин хүндээ илгээгээрэй.</p>
+ </section>
+
+ <div class="section-title">01. Захианыхаа загварыг сонго</div>
+ <div class="templates">
+  <button class="template active" onclick="setTheme('pink',this)">
+   <div>🌸</div>Pink love
+  </button>
+  <button class="template" onclick="setTheme('cream',this)">
+   <div>🤎</div>Vintage
+  </button>
+  <button class="template" onclick="setTheme('night',this)">
+   <div>🌙</div>Midnight
+  </button>
+  <button class="template" onclick="setTheme('lavender',this)">
+   <div>💜</div>Lavender
+  </button>
+  <button class="template" onclick="setTheme('rose',this)">
+   <div>🌹</div>Romantic
+  </button>
+  <button class="template" onclick="setTheme('mint',this)">
+   <div>🍃</div>Nature
+  </button>
+ </div>
+
+ <div class="section-title">02. Захиагаа бичээрэй</div>
+ <section class="editor">
+  <label>Хэнд зориулсан бэ?</label>
+  <input id="to" placeholder="Хайртай хүний нэр...">
+
+  <label>Захианы гарчиг</label>
+  <input id="subject" placeholder="Чамдаа зориулав...">
+
+  <label>Захианы үгс</label>
+  <textarea id="message" placeholder="Сэтгэлдээ байгаа бүхнээ энд бичээрэй..."></textarea>
+
+  <label>Хэнээс?</label>
+  <input id="from" placeholder="Өөрийн нэр...">
+
+  <label>03. Чимэглэл нэмэх</label>
+  <div class="stickers">
+   <button onclick="addSticker('❤️')">❤️</button>
+   <button onclick="addSticker('🌹')">🌹</button>
+   <button onclick="addSticker('🦋')">🦋</button>
+   <button onclick="addSticker('✨')">✨</button>
+   <button onclick="addSticker('💌')">💌</button>
+   <button onclick="addSticker('🐻')">🐻</button>
+   <button onclick="addSticker('🌷')">🌷</button>
+   <button onclick="addSticker('💕')">💕</button>
+  </div>
+
+  <label>04. Өөрийн дуугаа нэмэх</label>
+  <input type="file" id="music" accept="audio/*">
+  <p style="font-size:11px;color:#a08795">Өөрийн төхөөрөмжөөс аудио файл сонгоно уу.</p>
+
+  <button class="primary" onclick="openLetter()">💌 Захиагаа нээх</button>
+ </section>
+
+ <div class="section-title">05. Урьдчилан харах</div>
+ <section class="preview" id="preview">
+  <div style="font-size:32px">💗</div>
+  <div class="to">Чамдаа зориулав</div>
+  <h2>Миний нандин хүн</h2>
+  <p>Зүрхэндээ хадгалсан үгс...</p>
+  <div class="from">Хайртай хүнээс нь ♡</div>
+ </section>
+
+ <div class="actions">
+  <button class="secondary" onclick="copyLetter()">📋 Хуулах</button>
+  <button class="secondary" onclick="shareLetter()">↗ Хуваалцах</button>
+ </div>
+</main>
+
+<footer>Dugtui © 2026 · Made with ♡</footer>
+
+<div id="letterScreen">
+ <div class="openLetter">
+  <div style="font-size:45px">💌</div>
+  <div class="to" id="openTo"></div>
+  <h2 id="openSubject" style="font-family:'Playfair Display'"></h2>
+  <p id="openMessage"></p>
+  <div class="from" id="openFrom"></div>
+  <br>
+  <button id="playButton" class="secondary" onclick="playMusic()">🎵 Дуу сонсох</button>
+  <br><br>
+  <button class="close" onclick="closeLetter()">Хаах ♡</button>
+ </div>
+</div>
+
+<audio id="player"></audio>
+
+<script>
+let theme='pink';
+let audioURL=null;
+
+const themes={
+ pink:['#fff0f5','#392735'],
+ cream:['#f5ead9','#59432e'],
+ night:['#28243b','#f8eaf5'],
+ lavender:['#f0eaff','#44345d'],
+ rose:['#ffe5e8','#682e3b'],
+ mint:['#e8f5ec','#345447']
+};
+
+function setTheme(name,button){
+ theme=name;
+ document.querySelectorAll('.template').forEach(x=>x.classList.remove('active'));
+ button.classList.add('active');
+ updatePreview();
+}
+
+function addSticker(emoji){
+ const box=document.getElementById('message');
+ const start=box.selectionStart;
+ const end=box.selectionEnd;
+ box.value=box.value.slice(0,start)+emoji+box.value.slice(end);
+ box.focus();
+ box.selectionStart=box.selectionEnd=start+emoji.length;
+ updatePreview();
+}
+
+function getData(){
+ return {
+  to:document.getElementById('to').value || 'Миний нандин хүн',
+  subject:document.getElementById('subject').value || 'Чамдаа зориулав',
+  message:document.getElementById('message').value || 'Чамд хэлэх үг надад олон бий. ♡',
+  from:document.getElementById('from').value || 'Хайртай хүнээс нь ♡'
+ };
+}
+
+function updatePreview(){
+ const d=getData();
+ const colors=themes[theme];
+ const p=document.getElementById('preview');
+ p.style.background=colors[0];
+ p.style.color=colors[1];
+ p.querySelector('.to').textContent='Хэнд: '+d.to;
+ p.querySelector('h2').textContent=d.subject;
+ p.querySelector('p').textContent=d.message;
+ p.querySelector('.from').textContent=d.from;
+}
+
+['to','subject','message','from'].forEach(id=>{
+ document.getElementById(id).addEventListener('input',updatePreview);
+});
+
+document.getElementById('music').addEventListener('change',function(){
+ const file=this.files[0];
+ if(!file)return;
+ if(audioURL)URL.revokeObjectURL(audioURL);
+ audioURL=URL.createObjectURL(file);
+ document.getElementById('player').src=audioURL;
+});
+
+function openLetter(){
+ const d=getData();
+ document.getElementById('openTo').textContent='Хэнд: '+d.to;
+ document.getElementById('openSubject').textContent=d.subject;
+ document.getElementById('openMessage').textContent=d.message;
+ document.getElementById('openFrom').textContent=d.from;
+ const colors=themes[theme];
+ const card=document.querySelector('.openLetter');
+ card.style.background=colors[0];
+ card.style.color=colors[1];
+ document.getElementById('letterScreen').style.display='block';
+}
+
+function closeLetter(){
+ document.getElementById('letterScreen').style.display='none';
+ const player=document.getElementById('player');
+ player.pause();
+}
+
+function playMusic(){
+ const player=document.getElementById('player');
+ if(!player.src){
+  alert('Эхлээд өөрийн дууны файлыг сонгоно уу.');
+  return;
+ }
+ player.play().catch(()=>alert('Дууг дахин эхлүүлнэ үү.'));
+}
+
+function copyLetter(){
+ const d=getData();
+ const text='Хэнд: '+d.to+'\n'+d.subject+'\n\n'+d.message+'\n\n'+d.from;
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text)
+   .then(()=>alert('Захиа хууллаа! 💌'))
+   .catch(()=>fallbackCopy(text));
+ }else fallbackCopy(text);
+}
+
+function fallbackCopy(text){
+ const area=document.createElement('textarea');
+ area.value=text;
+ document.body.appendChild(area);
+ area.select();
+ document.execCommand('copy');
+ area.remove();
+ alert('Захиа хууллаа! 💌');
+}
+
+async function shareLetter(){
+ const d=getData();
+ const text='💌 '+d.subject+'\n\n'+d.message+'\n\n'+d.from;
+ if(navigator.share){
+  try{await navigator.share({title:d.subject,text:text});}
+  catch(e){}
+ }else{
+  copyLetter();
+  alert('Захиагаа хууллаа. Одоо найздаа илгээгээрэй!');
+ }
+}
+</script>
+</body>
+    </html>
+    
